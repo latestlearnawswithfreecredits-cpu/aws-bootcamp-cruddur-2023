@@ -1,2 +1,6 @@
 # Corporate proxy CA certificates (machine-specific, do not commit)
 **/corporate-ca.crt
+
+# Local environment files with secrets
+backend-flask/.env
+.env
