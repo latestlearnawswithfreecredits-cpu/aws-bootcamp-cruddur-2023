@@ -1,0 +1,56 @@
+{
+  "name": "Cruddur Dev Container",
+  "dockerComposeFile": "../docker-compose.yaml",
+  "service": "backend-flask",
+  "workspaceFolder": "/workspace",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.flake8",
+        "ms-python.black-formatter",
+        "ms-python.debugpy",
+        "ms-azuretools.vscode-docker",
+        "ms-vscode.vscode-json",
+        "redhat.vscode-yaml",
+        "ms-vscode-remote.remote-containers"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python3",
+        "python.linting.enabled": true,
+        "python.linting.flake8Enabled": true,
+        "python.formatting.provider": "black",
+        "python.formatting.blackArgs": ["--line-length", "88"],
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+          "source.organizeImports": true
+        }
+      }
+    }
+  },
+  "forwardPorts": [4567, 3000, 8000, 5432, 2000],
+  "portsAttributes": {
+    "4567": {
+      "label": "Backend Flask",
+      "onAutoForward": "notify"
+    },
+    "3000": {
+      "label": "Frontend React",
+      "onAutoForward": "notify"
+    },
+    "8000": {
+      "label": "DynamoDB Local",
+      "onAutoForward": "notify"
+    },
+    "5432": {
+      "label": "PostgreSQL",
+      "onAutoForward": "notify"
+    },
+    "2000": {
+      "label": "AWS X-Ray Daemon",
+      "onAutoForward": "notify"
+    }
+  },
+  "postCreateCommand": "pip install -r backend-flask/requirements.txt && cd backend-flask && python -m pip install --upgrade pip",
+  "remoteUser": "root"
+}

@@ -1,0 +1,40 @@
+FROM python:3.10-slim-buster
+
+# Install system dependencies for development
+RUN apt-get update && apt-get install -y \
+    git \
+    curl \
+    vim \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Python development tools
+RUN pip install --upgrade pip
+RUN pip install \
+    black \
+    flake8 \
+    pytest \
+    pytest-cov \
+    ipython \
+    jupyter
+
+# Set working directory
+WORKDIR /backend-flask
+
+# Install application dependencies
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+
+# Copy the rest of the application
+COPY . .
+
+# Create non-root user for development
+RUN useradd -m -s /bin/bash developer && \
+    chown -R developer:developer /backend-flask
+USER developer
+
+# Expose port
+EXPOSE 4567
+
+# Default command
+CMD ["python", "app.py"]
