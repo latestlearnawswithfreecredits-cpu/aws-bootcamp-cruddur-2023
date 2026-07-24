@@ -44,10 +44,6 @@ services:
     user: root
     env_file:
       - ./backend-flask/.env
-    environment:
-      AWS_ACCESS_KEY_ID: "${AWS_ACCESS_KEY_ID}"
-      AWS_SECRET_ACCESS_KEY: "${AWS_SECRET_ACCESS_KEY}"
-      AWS_REGION: "${AWS_REGION}"
     volumes:
       - ./backend-flask/corporate-ca.crt:/tmp/corporate-ca.crt:ro
     entrypoint: ["/bin/sh", "-c", "cat /tmp/corporate-ca.crt >> /etc/pki/tls/certs/ca-bundle.crt && exec /xray -o -b xray-daemon:2000"]
