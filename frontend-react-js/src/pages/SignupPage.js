@@ -2,9 +2,7 @@ import './SignupPage.css';
 import React from "react";
 import {ReactComponent as Logo} from '../components/svg/logo.svg';
 import { Link } from "react-router-dom";
-
-// [TODO] Authenication
-import Cookies from 'js-cookie'
+import { Amplify } from 'aws-amplify';
 
 export default function SignupPage() {
 
@@ -18,12 +16,22 @@ export default function SignupPage() {
   const onsubmit = async (event) => {
     event.preventDefault();
     console.log('SignupPage.onsubmit')
-    // [TODO] Authenication
-    Cookies.set('user.name', name)
-    Cookies.set('user.username', username)
-    Cookies.set('user.email', email)
-    Cookies.set('user.password', password)
-    Cookies.set('user.confirmation_code',1234)
+    Amplify.Auth.signUp({
+      username: email,
+      password: password,
+      attributes: {
+        name: name,
+        email: email
+      }
+    })
+    .then((data) => {
+      console.log(data);
+      window.location.href = `/confirm?email=${email}`
+    })
+    .catch((error) => {
+      console.log(error);
+      setErrors(error.message);
+    });
     window.location.href = `/confirm?email=${email}`
     return false
   }

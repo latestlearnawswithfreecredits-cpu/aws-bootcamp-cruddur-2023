@@ -1,4 +1,6 @@
 import './App.css';
+import { Amplify } from 'aws-amplify';
+import process from "process";
 
 import HomeFeedPage from './pages/HomeFeedPage';
 import NotificationsFeedPage from "./pages/NotificationsFeedPage";
@@ -11,6 +13,15 @@ import MessageGroupPage from './pages/MessageGroupPage';
 import ConfirmationPage from './pages/ConfirmationPage';
 import React from 'react';
 import { createBrowserRouter, RouterProvider} from "react-router-dom";
+
+Amplify.configure({
+  Auth: {
+    Cognito: {
+      userPoolId: process.env.REACT_APP_AWS_USER_POOLS_ID,
+      userPoolClientId: process.env.REACT_APP_CLIENT_ID,
+    }
+  }
+});
 
 const router = createBrowserRouter([
   {

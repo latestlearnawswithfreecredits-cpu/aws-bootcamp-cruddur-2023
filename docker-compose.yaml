@@ -9,9 +9,8 @@ services:
     volumes:
       - ./backend-flask:/backend-flask
   frontend-react-js:
-    environment:
-      #REACT_APP_BACKEND_URL: "https://4567-${GITPOD_WORKSPACE_ID}.${GITPOD_WORKSPACE_CLUSTER_HOST}"
-      REACT_APP_BACKEND_URL: "http://localhost:4567"
+    env_file:
+      - ./frontend-react-js/.env
     build: ./frontend-react-js
     ports:
       - "3000:3000"
@@ -29,7 +28,7 @@ services:
     working_dir: /home/dynamodblocal
 
   postgres:
-    image: postgres:13-alpine
+    image: postgres:16-alpine
     restart: always
     environment:
       - POSTGRES_USER=postgres
