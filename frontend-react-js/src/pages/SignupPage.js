@@ -2,7 +2,7 @@ import './SignupPage.css';
 import React from "react";
 import {ReactComponent as Logo} from '../components/svg/logo.svg';
 import { Link } from "react-router-dom";
-import { Amplify } from 'aws-amplify';
+import { signUp } from 'aws-amplify/auth';
 
 export default function SignupPage() {
 
@@ -15,24 +15,26 @@ export default function SignupPage() {
 
   const onsubmit = async (event) => {
     event.preventDefault();
+    setErrors('')
     console.log('SignupPage.onsubmit')
-    Amplify.Auth.signUp({
-      username: email,
-      password: password,
-      attributes: {
-        name: name,
-        email: email
-      }
-    })
-    .then((data) => {
+    try {
+      const data = await signUp({
+        username: username,
+        password: password,
+        options: {
+          userAttributes: {
+            name: name,
+            email: email,
+            preferred_username: username
+          }
+        }
+      });
       console.log(data);
       window.location.href = `/confirm?email=${email}`
-    })
-    .catch((error) => {
+    } catch (error) {
       console.log(error);
       setErrors(error.message);
-    });
-    window.location.href = `/confirm?email=${email}`
+    }
     return false
   }
 

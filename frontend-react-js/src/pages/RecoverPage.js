@@ -2,6 +2,7 @@ import './RecoverPage.css';
 import React from "react";
 import {ReactComponent as Logo} from '../components/svg/logo.svg';
 import { Link } from "react-router-dom";
+import { resetPassword, confirmResetPassword } from 'aws-amplify/auth';
 
 export default function RecoverPage() {
   // Username is Eamil
@@ -14,12 +15,32 @@ export default function RecoverPage() {
 
   const onsubmit_send_code = async (event) => {
     event.preventDefault();
+    setErrors('')
     console.log('onsubmit_send_code')
+    try {
+      await resetPassword({ username });
+      setFormState('confirm_code')
+    } catch (error) {
+      console.log(error);
+      setErrors(error.message)
+    }
     return false
   }
   const onsubmit_confirm_code = async (event) => {
     event.preventDefault();
+    setErrors('')
     console.log('onsubmit_confirm_code')
+    if (password !== passwordAgain) {
+      setErrors('Passwords do not match')
+      return false
+    }
+    try {
+      await confirmResetPassword({ username, confirmationCode: code, newPassword: password });
+      setFormState('success')
+    } catch (error) {
+      console.log(error);
+      setErrors(error.message)
+    }
     return false
   }
 
